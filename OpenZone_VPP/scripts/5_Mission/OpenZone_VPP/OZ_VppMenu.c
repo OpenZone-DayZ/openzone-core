@@ -321,6 +321,10 @@ class OZ_VppAdminMenu : AdminHudSubMenu
     // m_TabIds. A glue's pane from before the rail is a module with one page.
     protected ref array<string> m_PageModule;
     protected ref array<string> m_PageLabel;
+    // A detail page (storage design 2026-12-01 §5) is reached from another page of its
+    // module -- a box from the list of boxes -- and has no row on the rail: here stands the
+    // page the rail lights while it is shown. Empty for a page of the rail.
+    protected ref array<string> m_PageParent;
     protected ref array<string> m_ModIds;
     protected ref array<string> m_ModLabels;
     protected ref array<int>    m_ModOpen;
@@ -580,6 +584,7 @@ class OZ_VppAdminMenu : AdminHudSubMenu
         m_TabIds  = new array<string>();
         m_PageModule = new array<string>();
         m_PageLabel  = new array<string>();
+        m_PageParent = new array<string>();
         m_ModIds     = new array<string>();
         m_ModLabels  = new array<string>();
         m_ModOpen    = new array<int>();
@@ -870,6 +875,7 @@ class OZ_VppAdminMenu : AdminHudSubMenu
         m_TabIds.Insert(id);
         m_PageModule.Insert(module);
         m_PageLabel.Insert(label);
+        m_PageParent.Insert("");
         m_Panes.Set(id, pane);
         m_PaneHints.Set(id, hintName);
 
@@ -887,6 +893,41 @@ class OZ_VppAdminMenu : AdminHudSubMenu
             PlacePane(pane);
         }
         LayoutRail();
+    }
+
+    // A detail page (storage design 2026-12-01 §5): registered and laid out like a page,
+    // never drawn on the rail. `parentId`, a page of the same module, is lit on the rail
+    // while it is shown, and the crumb reads module › parent › this page. A glue shows it
+    // with ShowPane(id) and names what it shows with SetPageLabel.
+    protected void RegisterDetail(string module, string moduleLabel, string id, string parentId, string label, Widget pane)
+    {
+        RegisterPage(module, moduleLabel, id, label, pane, "");
+        int i = m_TabIds.Find(id);
+        if (i < 0)
+            return;
+        m_PageParent[i] = parentId;
+        LayoutRail();
+    }
+
+    // The page a detail page belongs to; empty for a page of the rail (or no page).
+    protected string ParentOf(string id)
+    {
+        int i = m_TabIds.Find(id);
+        if (i < 0)
+            return "";
+        return m_PageParent[i];
+    }
+
+    // A page's name in the crumb, set again: a detail page says what it shows ("Склад
+    // біля ангару"). A key or plain words; painted at once when that page is on view.
+    protected void SetPageLabel(string id, string label)
+    {
+        int i = m_TabIds.Find(id);
+        if (i < 0)
+            return;
+        m_PageLabel[i] = label;
+        if (id == m_Shown)
+            PaintCrumb();
     }
 
     // Whether a pane was laid out by css2layout: its root says so (the flag in its userID).
@@ -951,12 +992,13 @@ class OZ_VppAdminMenu : AdminHudSubMenu
         m_Flex.Resize(pane, cw, ch, PAGE_W * s, PAGE_H * s);
     }
 
+    // The pages of a module on the rail: detail pages do not count.
     protected int PagesOf(string module)
     {
         int n = 0;
         for (int i = 0; i < m_PageModule.Count(); i++)
         {
-            if (m_PageModule[i] == module)
+            if (m_PageModule[i] == module && m_PageParent[i] == "")
                 n++;
         }
         return n;
@@ -966,7 +1008,7 @@ class OZ_VppAdminMenu : AdminHudSubMenu
     {
         for (int i = 0; i < m_PageModule.Count(); i++)
         {
-            if (m_PageModule[i] == module)
+            if (m_PageModule[i] == module && m_PageParent[i] == "")
                 return m_TabIds[i];
         }
         return "";
@@ -1024,7 +1066,7 @@ class OZ_VppAdminMenu : AdminHudSubMenu
                 {
                     for (int p = 0; p < m_TabIds.Count(); p++)
                     {
-                        if (m_PageModule[p] != mod)
+                        if (m_PageModule[p] != mod || m_PageParent[p] != "")
                             continue;
                         if (IsFilesPage(m_TabIds[p]) != (pass == 1))
                             continue;
@@ -1066,7 +1108,7 @@ class OZ_VppAdminMenu : AdminHudSubMenu
         bool current = false;
         bool holds = false;
         if (kind == "page")
-            current = key == m_Shown;
+            current = key == m_Shown || key == ParentOf(m_Shown);
         else
         {
             holds = ModuleOf(m_Shown) == key;
@@ -1233,7 +1275,15 @@ class OZ_VppAdminMenu : AdminHudSubMenu
         }
 
         mod.SetText(Widget.TranslateString(ModuleLabelOf(m_Shown)));
-        if (PagesOf(m_PageModule[i]) > 1)
+        // A detail page: its parent's name, then its own.
+        int up = m_TabIds.Find(m_PageParent[i]);
+        if (up >= 0)
+        {
+            sep.SetText("›");
+            string both = Widget.TranslateString(m_PageLabel[up]) + "  ›  " + Widget.TranslateString(m_PageLabel[i]);
+            page.SetText(both);
+        }
+        else if (PagesOf(m_PageModule[i]) > 1)
         {
             sep.SetText("›");
             page.SetText(Widget.TranslateString(m_PageLabel[i]));
@@ -1387,6 +1437,9 @@ class OZ_VppAdminMenu : AdminHudSubMenu
         string have;
         for (i = 0; i < m_TabIds.Count(); i++)
         {
+            // A detail page shows what its parent picked: nothing to find it by.
+            if (m_PageParent[i] != "")
+                continue;
             have = OZ_VppFold.Lower(Widget.TranslateString(m_PageLabel[i]));
             if (have.IndexOf(want) != -1 && m_TabIds[i] != m_Shown)
             {
