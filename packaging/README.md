@@ -42,8 +42,10 @@ the full set; the tags each item carries:
 | item | tags |
 |---|---|
 | OZ_Core (3798432022) | Mod, Mechanics, Dependency |
-| OZ_Core_VPP (3798436187) | Mod, Mechanics |
 | OZ_Identity_FFR (3836581786) | Mod, Mechanics; Required items: OZ_Core |
+
+Until 2026-12-02 the OpenZone window in VPP was an item of its own, OZ_Core_VPP (3798436187);
+it is part of OZ_Core now.
 
 The procedure and its reasons are written out in `openzone-radio/docs/publishing.md`.
 
