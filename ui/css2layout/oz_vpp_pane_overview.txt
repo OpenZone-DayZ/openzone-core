@@ -1,10 +1,10 @@
-overview: Overview.dc.html -> OpenZone_VPP/gui/layouts/oz_vpp_pane_overview.layout
+overview: Overview.dc.html -> OpenZone_Core/gui/layouts/oz_vpp_pane_overview.layout
 design size 1360 x 812, measured again one, two and three steps of 240 x 160 larger
-widgets: 142; 0 of them the browser re-flows as the page grows (the rule keeps them as designed)
+widgets: 152; 0 of them the browser re-flows as the page grows (the rule keeps them as designed)
 
 FILES
-  OpenZone_VPP/gui/layouts/oz_vpp_pane_overview.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_journal_row.layout
+  OpenZone_Core/gui/layouts/oz_vpp_pane_overview.layout
+  OpenZone_Core/gui/layouts/oz_vpp_journal_row.layout
 
 NAMED WIDGETS OF THE PAGE (FindAnyWidget)
   BtnOvReload  ButtonWidget (parts: BtnOvReloadBg)
@@ -58,7 +58,14 @@ NAMED WIDGETS OF THE PAGE (FindAnyWidget)
   OvCardName6  TextWidget (filled by script)
   OvCardChip6  Frame (parts: OvCardChip6Bg)
   OvCardState6  TextWidget (filled by script)
+  OvCardProb6  TextWidget (filled by script)
   OvCardFacts6  TextWidget (filled by script)
+  OvCard7  ButtonWidget (parts: OvCard7Edge, OvCard7Bg)
+  OvCardName7  TextWidget (filled by script)
+  OvCardChip7  Frame (parts: OvCardChip7Bg)
+  OvCardState7  TextWidget (filled by script)
+  OvCardProb7  TextWidget (filled by script)
+  OvCardFacts7  TextWidget (filled by script)
   OvJournalBox  Frame (parts: OvJournalBoxEdge, OvJournalBoxBg)
   BtnJrAll  ButtonWidget (parts: BtnJrAllEdge, ov14, ov15, BtnJrAllBg, ov16, ov17)
   BtnJrAllText  TextWidget (a caption: recolour only)
@@ -79,6 +86,5 @@ ROW TEMPLATES
       JrResult  TextWidget (filled by script)
 
 CSS THE ENGINE HAS NO ANSWER FOR
-  border style dashed (drawn solid)  x1
-  border-radius  x20
-  letter-spacing 0.5px (no tracked face for Fira Sans 400)  x7
+  border-radius  x22
+  letter-spacing 0.5px (no tracked face for Fira Sans 400)  x8

@@ -1,12 +1,12 @@
-files: CoreFiles.dc.html -> OpenZone_VPP/gui/layouts/oz_vpp_pane_raw.layout
+files: CoreFiles.dc.html -> OpenZone_Core/gui/layouts/oz_vpp_pane_raw.layout
 design size 1360 x 812, measured again one, two and three steps of 240 x 160 larger
 widgets: 55; 0 of them the browser re-flows as the page grows (the rule keeps them as designed)
 
 FILES
-  OpenZone_VPP/gui/layouts/oz_vpp_pane_raw.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_file_head.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_file_row.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_file_none.layout
+  OpenZone_Core/gui/layouts/oz_vpp_pane_raw.layout
+  OpenZone_Core/gui/layouts/oz_vpp_file_head.layout
+  OpenZone_Core/gui/layouts/oz_vpp_file_row.layout
+  OpenZone_Core/gui/layouts/oz_vpp_file_none.layout
 
 NAMED WIDGETS OF THE PAGE (FindAnyWidget)
   RawCount  TextWidget (filled by script)

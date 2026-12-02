@@ -1,10 +1,10 @@
-news: CoreNews.dc.html -> OpenZone_VPP/gui/layouts/oz_vpp_pane_news.layout
+news: CoreNews.dc.html -> OpenZone_Core/gui/layouts/oz_vpp_pane_news.layout
 design size 1360 x 812, measured again one, two and three steps of 240 x 160 larger
 widgets: 76; 0 of them the browser re-flows as the page grows (the rule keeps them as designed)
 
 FILES
-  OpenZone_VPP/gui/layouts/oz_vpp_pane_news.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_news_row.layout
+  OpenZone_Core/gui/layouts/oz_vpp_pane_news.layout
+  OpenZone_Core/gui/layouts/oz_vpp_news_row.layout
 
 NAMED WIDGETS OF THE PAGE (FindAnyWidget)
   NwCount  TextWidget (filled by script)

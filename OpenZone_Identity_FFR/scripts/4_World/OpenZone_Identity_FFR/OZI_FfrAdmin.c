@@ -11,7 +11,7 @@
 // THE WIRE HAS A TWIN ON THE CLIENT. This glue is a server mod (-serverMod, README): a
 // client never loads it, so the window cannot read these classes. The window parses
 // the same JSON into its own classes of the same shape (OZ_VppFfrGroups in
-// OpenZone_VPP); JSON carries field names, not class names. Change a field here,
+// the core's VPP window); JSON carries field names, not class names. Change a field here,
 // change it there.
 
 class OZI_FfrGroupRow

@@ -148,15 +148,15 @@ same.
 Settings involved: `RequireDiscordLink`, `AllowPlayWhenBridgeDown`, `AdminIds`,
 `VppPermission`, `Bridge.Enabled`, `Bridge.Url`, `Bridge.Mirrors`.
 
-## OpenZone_VPP
+## The OpenZone window in VPP Admin Tools
 
-A second, optional pbo shipped from this same repository. It adds an "OpenZone" tab to
-VPP Admin Tools with four panes — SPAWNS, RAW JSON, NEWS, PLAYERS — and nothing else. Unlike
-Core proper, it carries a hard dependency on VPP Admin Tools (`DZM_VPPAdminToolsScripts`);
-a server that leaves `@OpenZone_VPP` out of its mod list keeps every other service Core
-provides. The FACTIONS pane in that tab is not registered here — it comes from
-`OpenZone_Factions_VPP`, in the [OpenZone Factions](https://github.com/covalschi/openzone-factions)
-repository.
+Core adds an "OpenZone" window to VPP Admin Tools: the frame, the core's own pages and the
+rail every other OpenZone mod puts its pages on. It lives in `OpenZone_Core` itself
+(`scripts/5_Mission/VPP`) and is compiled only where VPP Admin Tools is loaded: every line
+of it sits under `#ifdef AVPPAdminTools`, and Core names no VPP addon in `requiredAddons`,
+so a server without VPP loads Core as before and never compiles the window. Each mod's
+pages come the same way from that mod's own pbo (since 2026-12-02; before, the window was
+the separate pbo `OpenZone_VPP`, and each mod's pages a separate `_VPP` glue pbo).
 
 ## OpenZone_Identity_FFR
 
@@ -193,17 +193,8 @@ an unmapped group and a player in no group got the base faction.
 
 - [Community Framework](https://steamcommunity.com/sharedfiles/filedetails/?id=1559212036) (`JM_CF_Scripts`)
 
-Optional, detected at runtime: VPP Admin Tools.
-
-**OpenZone_VPP** ([Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3798436187))
-
-- OpenZone_Core (this same repository)
-- VPP Admin Tools (`DZM_VPPAdminToolsScripts`)
-
-Both are hard dependencies (`requiredAddons`): with `@OpenZone_VPP` loaded and either of
-them missing, the game does not start -- a client stops at a blocking "Addon 'X' requires
-addon 'Y'" dialog, a dedicated server stops with an RPT that ends at its header. Not a
-silently skipped pbo.
+Optional: VPP Admin Tools. With it loaded, Core takes admins from its permissions and adds
+its window to it; without it, that code is not compiled at all.
 
 ## Mods built on it
 

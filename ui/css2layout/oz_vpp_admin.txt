@@ -1,11 +1,11 @@
-shell: Main.dc.html -> OpenZone_VPP/gui/layouts/oz_vpp_admin.layout
+shell: Main.dc.html -> OpenZone_Core/gui/layouts/oz_vpp_admin.layout
 design size 1600 x 900, measured again one, two and three steps of 240 x 160 larger
 widgets: 64; 0 of them the browser re-flows as the page grows (the rule keeps them as designed)
 
 FILES
-  OpenZone_VPP/gui/layouts/oz_vpp_admin.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_rail_mod.layout
-  OpenZone_VPP/gui/layouts/oz_vpp_rail_page.layout
+  OpenZone_Core/gui/layouts/oz_vpp_admin.layout
+  OpenZone_Core/gui/layouts/oz_vpp_rail_mod.layout
+  OpenZone_Core/gui/layouts/oz_vpp_rail_page.layout
 
 NAMED WIDGETS OF THE PAGE (FindAnyWidget)
   VppHeader  Frame (parts: VppHeaderBg, VppHeaderLine)

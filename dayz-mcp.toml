@@ -5,14 +5,16 @@
 name = "openzone-core"
 
 [build]
-# Ядро — pbo плюс НЕОБОВ'ЯЗКОВА вкладка VPP окремим pbo: у вкладки жорстка
-# залежність від VPP (requiredAddons), і нести її в ядрі означало б вимагати
-# VPP від кожного сервера. Джерела в <root>/OpenZone_Core і <root>/OpenZone_VPP.
+# Ядро — один pbo. Вікно ядра у VPP живе в ньому ж (scripts/5_Mission/VPP) і
+# компілюється лише тоді, коли VPP завантажено: увесь його код під
+# #ifdef AVPPAdminTools, а requiredAddons на VPP немає, тож сервер без VPP
+# вантажить ядро як завжди (з 2026-12-02; до того -- окремий pbo OpenZone_VPP
+# із жорсткою залежністю). Джерела в <root>/OpenZone_Core.
 #
 # Ядро володіє OZ_Core_Settings.json і OZ_Core_Spawns.json. Profiles.json
 # (профілі пристроїв) належить КПК: конфіг-служба тут, а самі файли оголошує
 # той мод, якому вони потрібні.
-mods = ["OpenZone_Core", "OpenZone_VPP", "OpenZone_Identity_FFR"]
+mods = ["OpenZone_Core", "OpenZone_Identity_FFR"]
 # OpenZone_Identity_FFR (2026-11-09): the groups of FFR_GroupSpawner as the core's factions;
 # it stays off by itself on a stand without FFR's JSON, so the stand loads it harmlessly.
 # The faction PBOs live in openzone-factions since 2026-09-04 (their own repository).

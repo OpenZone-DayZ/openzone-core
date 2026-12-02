@@ -1,6 +1,6 @@
 {
-  "comment": "The fonts of the OpenZone window in VPP (the mockup of 2026-11-12 is set in Fira Sans and Fira Sans Condensed). build_fonts.py turns each entry into OpenZone_VPP/gui/fonts/<name>.fnt + .edds with the series' converter (openzone-research/source/fonts). kind bitmap = FNT3 (TextWidget, buttons; an edit box draws it at the atlas's own pixel size), kind sdf = FNT5 distance field (wrapped text: MultilineTextWidget, RichTextWidget). cell = the atlas resolution; a layout sets the size on screen with \"exact text size\" (whole numbers only). See README.md for the CSS-size table. Two keys are this repository's own (build_fonts.py applies them): track = atlas pixels added after every glyph (letter spacing), ink = the coverage curve that makes a small size as heavy as a browser draws it.",
-  "output": "OpenZone_VPP/gui/fonts",
+  "comment": "The fonts of the OpenZone window in VPP (the mockup of 2026-11-12 is set in Fira Sans and Fira Sans Condensed). build_fonts.py turns each entry into OpenZone_Core/gui/fonts/<name>.fnt + .edds with the series' converter (openzone-research/source/fonts). kind bitmap = FNT3 (TextWidget, buttons; an edit box draws it at the atlas's own pixel size), kind sdf = FNT5 distance field (wrapped text: MultilineTextWidget, RichTextWidget). cell = the atlas resolution; a layout sets the size on screen with \"exact text size\" (whole numbers only). See README.md for the CSS-size table. Two keys are this repository's own (build_fonts.py applies them): track = atlas pixels added after every glyph (letter spacing), ink = the coverage curve that makes a small size as heavy as a browser draws it.",
+  "output": "OpenZone_Core/gui/fonts",
   "charsets": {
     "text": "latin+latin1+cyrillic+punct+box"
   },

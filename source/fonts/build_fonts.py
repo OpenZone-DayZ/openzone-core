@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Rebuild the fonts of the OpenZone window in VPP into OpenZone_VPP/gui/fonts.
+"""Rebuild the fonts of the OpenZone window in VPP into OpenZone_Core/gui/fonts.
 
     python source/fonts/build_fonts.py              build what fonts.json lists
     python source/fonts/build_fonts.py --check      build in memory, compare with the files on disk

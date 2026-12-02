@@ -3,73 +3,73 @@
   "entries": [
     {
       "name": "vpp-admin",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_admin.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_admin.layout",
       "host": "1600 900",
       "fixture": "preview/vpp-admin.json"
     },
     {
       "name": "vpp-confirm",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_confirm.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_confirm.layout",
       "host": "1360 60",
       "fixture": "preview/vpp-confirm.json"
     },
     {
       "name": "vpp-rail-mod",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_rail_mod.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_rail_mod.layout",
       "host": "219 40",
       "fixture": "preview/vpp-rail-mod.json"
     },
     {
       "name": "vpp-rail-page",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_rail_page.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_rail_page.layout",
       "host": "219 32",
       "fixture": "preview/vpp-rail-page.json"
     },
     {
       "name": "vpp-overview",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_overview.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_overview.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-overview.json"
     },
     {
       "name": "vpp-journal-row",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_journal_row.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_journal_row.layout",
       "host": "1310 33",
       "fixture": "preview/vpp-journal-row.json"
     },
     {
       "name": "vpp-spawns",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_spawns.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_spawns.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-spawns.json"
     },
     {
       "name": "vpp-news",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_news.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_news.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-news.json"
     },
     {
       "name": "vpp-players",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_players.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_players.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-players.json"
     },
     {
       "name": "vpp-mirror",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_mirror.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_mirror.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-mirror.json"
     },
     {
       "name": "vpp-raw",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_raw.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_raw.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-raw.json"
     },
     {
       "name": "vpp-ffr",
-      "layout": "OpenZone_VPP/gui/layouts/oz_vpp_pane_ffr.layout",
+      "layout": "OpenZone_Core/gui/layouts/oz_vpp_pane_ffr.layout",
       "host": "1360 812",
       "fixture": "preview/vpp-ffr.json"
     },

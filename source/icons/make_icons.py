@@ -2,11 +2,11 @@
 """Draw the small signs of the OpenZone window in VPP as white PNGs (source/icons/png).
 
 Fira Sans, the window's face, has no ● ▸ ▾ ✓: these are drawn here and packed into the
-imageset OpenZone_VPP/gui/imagesets/ozv_ui (white on clear, tinted by the widget's colour):
+imageset OpenZone_Core/gui/imagesets/ozv_ui (white on clear, tinted by the widget's colour):
 
     python source/icons/make_icons.py
     python <dayz-modding skill>/scripts/build_imageset.py source/icons/png --name ozv_ui \
-        --prefix OpenZone_VPP/gui/imagesets --out OpenZone_VPP/gui/imagesets
+        --prefix OpenZone_Core/gui/imagesets --out OpenZone_Core/gui/imagesets
 
 Needs Pillow. Each sign is drawn four times larger and reduced, 64 x 64 a cell.
 """

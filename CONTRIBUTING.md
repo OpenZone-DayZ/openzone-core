@@ -26,8 +26,8 @@ cannot be accepted. **GPL code in particular cannot go in.**
 
 - **Do not invent DayZ API.** Every engine call must be checked against the
   unpacked game scripts. If you are not sure, unpack the PBO and look.
-- **`OpenZone_VPP/gui/layouts/*.layout` files are generated, never hand-edited**
-  -- with one named exception: `OpenZone_Core/gui/layouts/oz_link.layout`
+- **`OpenZone_Core/gui/layouts/*.layout` files are generated, never hand-edited**
+  -- with one named exception: `oz_link.layout`
   (hand-written on purpose, palette kept by hand). The window and its pages
   are converted from the mockup's HTML boards by the MCP's `layout_convert`
   (`python -m dayz_mcp.css2layout ui/css2layout.json [page]`): the config
@@ -38,7 +38,7 @@ cannot be accepted. **GPL code in particular cannot go in.**
   calling a UI change done.
 - **`ui/tokens.json` lives here and nowhere else.** `OpenZone_PDA` and
   `OpenZone_Factions` read it through their own `[build] tokens`; the
-  `vpp` group exists only for this repo's own `OpenZone_VPP` window and is
+  `vpp` group exists only for this repo's own window in VPP and is
   read straight, with no `[build] tokens` hop needed.
 - **No text in code.** Every user-facing string goes through the stringtable.
   `original` is Ukrainian, `english` is English, the twelve remaining vanilla
@@ -50,8 +50,11 @@ cannot be accepted. **GPL code in particular cannot go in.**
   provider behind an `#ifdef` plus a runtime probe, with a working fallback. This
   binds a mod's own pbo, not the family: a hard dependency is fine in a separate,
   optional glue pbo that depends on both sides it glues, and nothing else needs.
-  `OpenZone_VPP` is Core's own example — a hard dependency on VPP Admin Tools,
-  confined to a pbo a server can skip entirely.
+  Core's own example of the `#ifdef` way is its window in VPP Admin Tools: the
+  code lives in `OpenZone_Core` under `#ifdef AVPPAdminTools` (the define the
+  engine makes of VPP's CfgMods class), with no `requiredAddons` on VPP, so it
+  compiles only where VPP is loaded. Every mod's page in that window does the
+  same inside its own pbo.
 - **Never identify an item by inheritance from our own class.** Item classnames come
   from JSON so that admins can point the mod at items from any mod.
 - Every `.ps1` file must be saved as **UTF-8 with BOM**, or Windows PowerShell 5.1

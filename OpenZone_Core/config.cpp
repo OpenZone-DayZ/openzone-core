@@ -43,6 +43,12 @@ class CfgMods
 
         class defs
         {
+            // The small signs of the window in VPP Admin Tools (dots, chevrons, the check, the
+            // magnifier): Fira Sans, the window's face, has none of them. An imageset no config
+            // lists draws nothing. Listed always; only the window draws them, and the window
+            // (scripts/5_Mission/VPP) compiles only where VPP is loaded (#ifdef AVPPAdminTools).
+            class imageSets { files[] = {"OpenZone_Core/gui/imagesets/ozv_ui.imageset"}; };
+
             // files[] entries are DIRECTORIES: every .c beneath them compiles into
             // that VM, recursively.
             class gameScriptModule    { value = ""; files[] = {"OpenZone_Core/scripts/3_Game"}; };

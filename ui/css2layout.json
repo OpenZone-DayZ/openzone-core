@@ -1,16 +1,16 @@
 {
-  "note": "How the mockup of the OpenZone window in VPP (docs/specs/2026-11-12-openzone-vpp-mockup/project, HTML and CSS) becomes the window's layouts: `python -m dayz_mcp.css2layout ui/css2layout.json [page] [--demo]` from the MCP repository's src. This file holds what the whole series shares -- the fonts of the window (Fira Sans and Fira Sans Condensed as the ozv_* atlases of OpenZone_VPP/gui/fonts), the characters those faces lack (drawn as icons of the ozv_ui imageset) and the icons -- and the core's own pages. A glue's ui/css2layout.json extends this one and names its pages, its output folder and its stringtable. The sizes are the 'exact text size' that draws a CSS pixel size as the browser does (measured: the cell is 1.11 to 1.15 of the em).",
+  "note": "How the mockup of the OpenZone window in VPP (docs/specs/2026-11-12-openzone-vpp-mockup/project, HTML and CSS) becomes the window's layouts: `python -m dayz_mcp.css2layout ui/css2layout.json [page] [--demo]` from the MCP repository's src. This file holds what the whole series shares -- the fonts of the window (Fira Sans and Fira Sans Condensed as the ozv_* atlases of OpenZone_Core/gui/fonts), the characters those faces lack (drawn as icons of the ozv_ui imageset) and the icons -- and the core's own pages. A mod's ui/css2layout.json extends this one and names its pages, its output folder and its stringtable. The sizes are the 'exact text size' that draws a CSS pixel size as the browser does (measured: the cell is 1.11 to 1.15 of the em).",
   "serve": "../../docs/specs/2026-11-12-openzone-vpp-mockup/project",
   "step": [
     240,
     160
   ],
-  "out": "../OpenZone_VPP/gui/layouts",
-  "prefix": "OpenZone_VPP/gui/layouts",
+  "out": "../OpenZone_Core/gui/layouts",
+  "prefix": "OpenZone_Core/gui/layouts",
   "report": "css2layout",
   "runtime": {
     "prefix": "OZ_Vpp",
-    "out": "../OpenZone_VPP/scripts/5_Mission/OpenZone_VPP/OZ_VppFlex.c"
+    "out": "../OpenZone_Core/scripts/5_Mission/VPP/OZ_VppFlex.c"
   },
   "strings": {
     "files": [
@@ -37,7 +37,7 @@
         0,
         449
       ],
-      "face": "OpenZone_VPP/gui/fonts/ozv_sans28",
+      "face": "OpenZone_Core/gui/fonts/ozv_sans28",
       "sizes": {
         "10": 11,
         "11": 12,
@@ -49,7 +49,7 @@
       },
       "ratio": 1.08,
       "wrap": {
-        "face": "OpenZone_VPP/gui/fonts/ozv_sdf_sans32",
+        "face": "OpenZone_Core/gui/fonts/ozv_sdf_sans32",
         "sizes": {
           "11": 12,
           "12": 13,
@@ -60,9 +60,9 @@
         "dy": -1
       },
       "edit": {
-        "12": "OpenZone_VPP/gui/fonts/ozv_field13",
-        "13": "OpenZone_VPP/gui/fonts/ozv_field14",
-        "14": "OpenZone_VPP/gui/fonts/ozv_field15"
+        "12": "OpenZone_Core/gui/fonts/ozv_field13",
+        "13": "OpenZone_Core/gui/fonts/ozv_field14",
+        "14": "OpenZone_Core/gui/fonts/ozv_field15"
       }
     },
     {
@@ -71,7 +71,7 @@
         450,
         549
       ],
-      "face": "OpenZone_VPP/gui/fonts/ozv_sansm28",
+      "face": "OpenZone_Core/gui/fonts/ozv_sansm28",
       "sizes": {
         "10": 12,
         "11": 13,
@@ -83,7 +83,7 @@
       },
       "ratio": 1.13,
       "wrap": {
-        "face": "OpenZone_VPP/gui/fonts/ozv_sdf_sansm32",
+        "face": "OpenZone_Core/gui/fonts/ozv_sdf_sansm32",
         "sizes": {
           "11": 12,
           "12": 13,
@@ -94,9 +94,9 @@
         "dy": -1
       },
       "edit": {
-        "12": "OpenZone_VPP/gui/fonts/ozv_field13",
-        "13": "OpenZone_VPP/gui/fonts/ozv_field14",
-        "14": "OpenZone_VPP/gui/fonts/ozv_field15"
+        "12": "OpenZone_Core/gui/fonts/ozv_field13",
+        "13": "OpenZone_Core/gui/fonts/ozv_field14",
+        "14": "OpenZone_Core/gui/fonts/ozv_field15"
       }
     },
     {
@@ -105,7 +105,7 @@
         550,
         1000
       ],
-      "face": "OpenZone_VPP/gui/fonts/ozv_sansb28",
+      "face": "OpenZone_Core/gui/fonts/ozv_sansb28",
       "sizes": {
         "10": 12,
         "11": 13,
@@ -117,7 +117,7 @@
       },
       "ratio": 1.14,
       "wrap": {
-        "face": "OpenZone_VPP/gui/fonts/ozv_sdf_sansm32",
+        "face": "OpenZone_Core/gui/fonts/ozv_sdf_sansm32",
         "sizes": {
           "11": 12,
           "12": 13,
@@ -128,7 +128,7 @@
         "dy": -1
       },
       "edit": {
-        "15": "OpenZone_VPP/gui/fonts/ozv_fieldb17"
+        "15": "OpenZone_Core/gui/fonts/ozv_fieldb17"
       }
     },
     {
@@ -137,7 +137,7 @@
         0,
         549
       ],
-      "face": "OpenZone_VPP/gui/fonts/ozv_condm28",
+      "face": "OpenZone_Core/gui/fonts/ozv_condm28",
       "sizes": {
         "11": 13,
         "12": 14,
@@ -157,7 +157,7 @@
       "by": [
         {
           "upto": 16,
-          "face": "OpenZone_VPP/gui/fonts/ozv_cond28",
+          "face": "OpenZone_Core/gui/fonts/ozv_cond28",
           "sizes": {
             "11": 13,
             "12": 14,
@@ -168,7 +168,7 @@
           }
         },
         {
-          "face": "OpenZone_VPP/gui/fonts/ozv_cond44",
+          "face": "OpenZone_Core/gui/fonts/ozv_cond44",
           "sizes": {
             "17": 19,
             "18": 21,
@@ -185,7 +185,7 @@
         {
           "from": 0.9,
           "max": 16,
-          "face": "OpenZone_VPP/gui/fonts/ozv_condt28"
+          "face": "OpenZone_Core/gui/fonts/ozv_condt28"
         }
       ]
     },
@@ -198,7 +198,7 @@
       "by": [
         {
           "upto": 16,
-          "face": "OpenZone_VPP/gui/fonts/ozv_condb28",
+          "face": "OpenZone_Core/gui/fonts/ozv_condb28",
           "sizes": {
             "11": 13,
             "12": 14,
@@ -209,7 +209,7 @@
           }
         },
         {
-          "face": "OpenZone_VPP/gui/fonts/ozv_condb44",
+          "face": "OpenZone_Core/gui/fonts/ozv_condb44",
           "sizes": {
             "17": 19,
             "18": 21,
@@ -224,7 +224,7 @@
         {
           "from": 2.5,
           "min": 17,
-          "face": "OpenZone_VPP/gui/fonts/ozv_condbw44"
+          "face": "OpenZone_Core/gui/fonts/ozv_condbw44"
         }
       ]
     },
@@ -237,14 +237,14 @@
         0,
         1000
       ],
-      "face": "OpenZone_VPP/gui/fonts/ozv_mono28",
+      "face": "OpenZone_Core/gui/fonts/ozv_mono28",
       "sizes": {
         "12": 13,
         "13": 14
       },
       "ratio": 1.08,
       "edit": {
-        "13": "OpenZone_VPP/gui/fonts/ozv_monofield14"
+        "13": "OpenZone_Core/gui/fonts/ozv_monofield14"
       }
     }
   ],
